@@ -1,0 +1,155 @@
+{
+  "slot_key": "2026-12-15-13",
+  "started_at": "2026-12-15T16:38:17.453Z",
+  "finished_at": "2026-12-15T16:38:51.303Z",
+  "pages": [
+    {
+      "city": "Beograd",
+      "n": 0,
+      "status": 200,
+      "bytes": 8056,
+      "sha256": "48db8a63c53d66be1299358a3b7036e04905aca4fe53db6a47302cea59ed5b71"
+    },
+    {
+      "city": "Beograd",
+      "n": 1,
+      "status": 200,
+      "bytes": 11681,
+      "sha256": "6cdc86ded7cf631a8331761566194066bfbdd271d0c816acc60288cedc85a35d"
+    },
+    {
+      "city": "Beograd",
+      "n": 2,
+      "status": 200,
+      "bytes": 9704,
+      "sha256": "6fcb468aa05bf32fea11a6b02edfd57e385d2d21c5c848f3a43c187f57624f77"
+    },
+    {
+      "city": "Beograd",
+      "n": 3,
+      "status": 200,
+      "bytes": 3331,
+      "sha256": "f0358e018b2ff2a8c3f8907c3e31655040bcb97b15263c853104034c68f72629"
+    },
+    {
+      "city": "Nis",
+      "n": 0,
+      "status": 200,
+      "bytes": 19307,
+      "sha256": "faa7125b31e23620b06ddd080c48af0e5a0911b105e7da8f5813e171be7be60c"
+    },
+    {
+      "city": "Nis",
+      "n": 1,
+      "status": 200,
+      "bytes": 14410,
+      "sha256": "093aaa33aa9092cdf8ca71ad94a0ec6ebf047f044836bb0317a52a0cdbfd91dd"
+    },
+    {
+      "city": "Nis",
+      "n": 2,
+      "status": 200,
+      "bytes": 5152,
+      "sha256": "e4cb4b70a2e033658bc303f9e06340d6d332a1b34817c14947d8f12929ccd1cf"
+    },
+    {
+      "city": "Nis",
+      "n": 3,
+      "status": 200,
+      "bytes": 2249,
+      "sha256": "dfc6e1bba8dd8ba9be25d04bf7ae55cc6974a1cee00c2521200c878780820493"
+    },
+    {
+      "city": "Kraljevo",
+      "n": 0,
+      "status": 200,
+      "bytes": 27950,
+      "sha256": "6543049230a5feea4d620ff5a3990efbec51c715f28047085a57351c3c67c16b"
+    },
+    {
+      "city": "Kraljevo",
+      "n": 1,
+      "status": 200,
+      "bytes": 29998,
+      "sha256": "58bc12e9a4689449ca8f5f5edd29c227462d1231e27f00bbbf2cb29bc858107b"
+    },
+    {
+      "city": "Kraljevo",
+      "n": 2,
+      "status": 200,
+      "bytes": 24948,
+      "sha256": "73272827021668f7d20c20571b7f42c313f6bfe04180192b06da007c46e17a6b"
+    },
+    {
+      "city": "Kraljevo",
+      "n": 3,
+      "status": 200,
+      "bytes": 6619,
+      "sha256": "cf76f98e6f88a22fbc06b662f27ad4becd60a0e47a241ca7ddfc4b914c6e27e1"
+    },
+    {
+      "city": "NoviSad",
+      "n": 0,
+      "status": 200,
+      "bytes": 21543,
+      "sha256": "6d24fb107d679fa9b38db3dc6ef420d4d97cedf962bf4c7f9454b24e5f5c1b7d"
+    },
+    {
+      "city": "NoviSad",
+      "n": 1,
+      "status": 200,
+      "bytes": 19841,
+      "sha256": "df7cafb8e8e12f7b4a00e91e8fa0a07751fb040e49af3bb51f7f6a46c7473e31"
+    },
+    {
+      "city": "NoviSad",
+      "n": 2,
+      "status": 200,
+      "bytes": 20115,
+      "sha256": "4a8b1ff71f205df38ad0ab158263f13acfdb44ef96c851924be38320e0d8e19b"
+    },
+    {
+      "city": "NoviSad",
+      "n": 3,
+      "status": 200,
+      "bytes": 17263,
+      "sha256": "85f705c9f0d30a9a85173ab2b205975b211a5a78ed0398a7376899e884e8416d"
+    },
+    {
+      "city": "Kragujevac",
+      "n": 0,
+      "status": 200,
+      "bytes": 8260,
+      "sha256": "dccbef601c62abacf963793511369829383fd99a974dd45d66d0f617d8a70156"
+    },
+    {
+      "city": "Kragujevac",
+      "n": 1,
+      "status": 200,
+      "bytes": 5469,
+      "sha256": "6e717e1a27e91540aec7cd2505625f20d656035ff731e764f2f4de7e9f8afc08"
+    },
+    {
+      "city": "Kragujevac",
+      "n": 2,
+      "status": 200,
+      "bytes": 5988,
+      "sha256": "ddcec6ca0ff1559511e18cd82892e4e7008a6720fc4d73f7232d908359712f58"
+    },
+    {
+      "city": "Kragujevac",
+      "n": 3,
+      "status": 200,
+      "bytes": 1469,
+      "sha256": "72a202145c6ceed9176b26440b09f85d97354d2529330b5794a68756f908d59c"
+    }
+  ],
+  "max_n": {
+    "Beograd": 3,
+    "Nis": 3,
+    "Kraljevo": 3,
+    "NoviSad": 3,
+    "Kragujevac": 3
+  },
+  "errors": []
+}
