@@ -1,5 +1,7 @@
 import { SCORING } from '../data/scoring.ts';
-import { stems } from './forms.ts';
+import { generateForms, stems } from './forms.ts';
+import { normalizeName } from './normalize.ts';
+import { canonicalizeNumbers } from './numbers.ts';
 import { StreetIndex, type Resolution } from './gazetteer.ts';
 import type { NisMunicipality, NisStreet } from './osm.ts';
 import type { HouseRange } from './ranges.ts';
@@ -46,6 +48,9 @@ export interface ResolveContext {
   municipality?: NisMunicipality | null;
   // Streets already resolved in the same EDS row: one row = one area fed by one substation.
   anchors?: readonly NisStreet[];
+  // The settlement the EDS text names for this segment ("Ђорђа Стаменковића у Доњој Врежини"),
+  // normalized, in any case form. It decides between streets that share a name.
+  settlement?: string;
   // House ranges attached to this segment.
   ranges?: readonly HouseRange[];
   // raw_norm -> street id, from confirmed aliases.
@@ -125,7 +130,12 @@ export class Resolver {
       return { by, street: direct.street as NisStreet, score: 1, candidates: [] };
     }
     if (direct.by === 'ambiguous') {
-      const matches = direct.matches as NisStreet[];
+      let matches = direct.matches as NisStreet[];
+      // A street that is called this has the name; one that only had it as an old or alternative
+      // name (OSM `old_name`/`alt_name`) is a weaker reading ("Лепеничке": the street Лепеничка,
+      // not two streets that were once called that).
+      const named = matches.filter((m) => this.hasName(m, segNorm));
+      if (named.length > 0 && named.length < matches.length) matches = named;
       // Several streets with the very same name: a question of place, not of spelling.
       if (matches.every((m) => m.nameNorm === matches[0]?.nameNorm))
         return this.place(matches, ctx);
@@ -174,6 +184,12 @@ export class Resolver {
    */
   private place(streets: readonly NisStreet[], ctx: ResolveContext): LadderResult {
     let pool = [...streets];
+    // The EDS text names the settlement: "у Доњој Врежини", "Доњи Комрен - делови улица Младости".
+    if (ctx.settlement) {
+      const there = pool.filter((s) => this.isIn(s, ctx.settlement as string));
+      if (there.length === 1) return this.placed(there[0] as NisStreet);
+      if (there.length > 1) pool = there;
+    }
     if (ctx.municipality) {
       const local = pool.filter((s) =>
         s.municipalities.includes(ctx.municipality as NisMunicipality),
@@ -201,6 +217,21 @@ export class Resolver {
       score: null,
       candidates: pool.map((street) => ({ street, score: 1, features: {} })),
     };
+  }
+
+  // Is the street in the settlement the text names (in any case form: "Доњој Врежини")?
+  private isIn(street: NisStreet, settlementNorm: string): boolean {
+    if (!street.settlement) return false;
+    const mine = normalizeName(street.settlement);
+    return mine === settlementNorm || generateForms(mine).includes(settlementNorm);
+  }
+
+  // Is this one of the street's own names (any case form), not only an alternative one?
+  private hasName(street: NisStreet, segNorm: string): boolean {
+    const want = canonicalizeNumbers(segNorm);
+    return generateForms(street.nameNorm).some(
+      (f) => f === segNorm || canonicalizeNumbers(f) === want,
+    );
   }
 
   private placed(street: NisStreet): LadderResult {
@@ -287,6 +318,12 @@ export class Resolver {
     const withoutBb = tokens.filter((t) => t !== 'bb');
     if (withoutBb.length !== tokens.length && withoutBb.length > 0) {
       const found = oneName(named(this.index.resolve(withoutBb.join(' '))));
+      if (found) return found;
+    }
+    // A trailing "улице": "део Горичке улице" is the street Горичка.
+    const last = tokens[tokens.length - 1];
+    if (tokens.length > 1 && last !== undefined && /^ulic[aeiu]$/.test(last)) {
+      const found = oneName(named(this.index.resolve(tokens.slice(0, -1).join(' '))));
       if (found) return found;
     }
     // Swapped word order: "pasica nikole" -> "nikole pasica".

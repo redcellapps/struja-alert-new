@@ -50,19 +50,25 @@ const addressNumbers = addressNumbersByStreet(
   readJson(join(osm, 'nis-address-points.json')).elements,
 );
 
-// Every collected Niš page, oldest snapshot first.
+// Every collected Niš page, oldest snapshot first. EDS_EXTRA_DIR (the `eds` folder of the
+// fixtures-collect branch, extracted outside the repo) adds its slots to the committed ones.
 const eds = join(fixtures, 'eds');
+const slotDirs = new Map<string, string>();
+for (const dir of [eds, process.env.EDS_EXTRA_DIR].filter((d): d is string => !!d)) {
+  for (const slot of readdirSync(dir).filter((d) => !d.startsWith('_') && !d.endsWith('.json'))) {
+    if (!slotDirs.has(slot)) slotDirs.set(slot, join(dir, slot));
+  }
+}
 const pages: PageInput[] = [];
-for (const slot of readdirSync(eds)
-  .filter((d) => !d.startsWith('_') && !d.endsWith('.json'))
-  .sort()) {
-  for (const f of readdirSync(join(eds, slot))
+for (const slot of [...slotDirs.keys()].sort()) {
+  const slotDir = slotDirs.get(slot)!;
+  for (const f of readdirSync(slotDir)
     .filter((f) => /^Nis_Dan_\d+\.htm$/.test(f))
     .sort()) {
     pages.push({
       slot,
       city: 'Nis',
-      page: parsePage(decodePage(readFileSync(join(eds, slot, f))).text),
+      page: parsePage(decodePage(readFileSync(join(slotDir, f))).text),
     });
   }
 }

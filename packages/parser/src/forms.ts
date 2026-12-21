@@ -23,15 +23,22 @@ function tokenForms(t: string): Record<CaseName, string[]> {
   if (last === 'i') {
     // masculine adjective: matejevacki -> matejevackog / matejevackom / matejevackim
     return {
-      gen: [`${stem}og`, `${stem}oga`],
-      dat: [`${stem}om`, `${stem}omu`],
+      // donji -> donjeg / donjem (soft stems take -eg/-em: "Доњег Матејевца")
+      gen: [`${stem}og`, `${stem}oga`, `${stem}eg`],
+      dat: [`${stem}om`, `${stem}omu`, `${stem}em`],
       acc: [t],
       ins: [`${stem}im`],
     };
   }
   if (last === 'e') {
     // neuter noun: naselje -> naselja
-    return { gen: [`${stem}a`], dat: [`${stem}u`], acc: [t], ins: [`${stem}em`] };
+    // ... and the neuter adjective: donje -> donjeg / donjem ("Доњег Међурова")
+    return {
+      gen: [`${stem}a`, `${t}g`],
+      dat: [`${stem}u`, `${t}m`],
+      acc: [t],
+      ins: [`${stem}em`],
+    };
   }
   if (last === 'o') {
     return { gen: [`${stem}a`], dat: [`${stem}u`], acc: [t], ins: [`${stem}om`] };
@@ -58,16 +65,28 @@ export function generateForms(nameNorm: string): string[] {
   const tokens = nameNorm.split(' ').filter(Boolean);
   if (tokens.length === 0) return [];
   const perToken = tokens.map(tokenForms);
-  for (const c of CASES) {
-    let combos: string[][] = [[]];
-    for (const forms of perToken) {
-      const next: string[][] = [];
-      for (const prefix of combos) {
-        for (const f of forms[c]) next.push([...prefix, f]);
-      }
-      combos = next.slice(0, MAX_FORMS);
+  // Which tokens take the case. EDS inflects the whole name ("matejevackog puta"), but also writes
+  // only the head of a numbered name ("Кованлучке трећи прилаз", "Габровачког пута 2.део": the words
+  // before the first number) or only its last word ("Кнез Села": a first name that stays as it is).
+  const firstNumber = tokens.findIndex((t) => /\d/.test(t));
+  const variants: boolean[][] = [tokens.map(() => true)];
+  if (tokens.length > 1) {
+    variants.push(tokens.map((_, i) => i === tokens.length - 1));
+    if (firstNumber > 0) variants.push(tokens.map((_, i) => i < firstNumber));
+  }
+  for (const inflect of variants) {
+    for (const c of CASES) {
+      let combos: string[][] = [[]];
+      tokens.forEach((token, i) => {
+        const forms = inflect[i] ? (perToken[i]?.[c] ?? [token]) : [token];
+        const next: string[][] = [];
+        for (const prefix of combos) {
+          for (const f of forms) next.push([...prefix, f]);
+        }
+        combos = next.slice(0, MAX_FORMS);
+      });
+      for (const combo of combos) out.add(combo.join(' '));
     }
-    for (const combo of combos) out.add(combo.join(' '));
   }
   return [...out];
 }

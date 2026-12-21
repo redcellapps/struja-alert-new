@@ -166,6 +166,7 @@ describe('buildNisGazetteer', () => {
     });
     expect(g.settlements.filter((s) => Number(s.id) < 0).map((s) => s.name)).toEqual([
       'Бојанине воде',
+      'Коломаце',
     ]);
   });
 });

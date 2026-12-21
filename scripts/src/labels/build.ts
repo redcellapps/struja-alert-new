@@ -98,7 +98,11 @@ export function buildLabels(
           })
         : null;
 
-      segments.forEach((seg, i) => {
+      // A resolved row may have more segments than the cell split into (a dash joining two streets).
+      const items = resolutions
+        ? resolutions.map((res) => ({ seg: res.segment, res }))
+        : segments.map((seg) => ({ seg, res: undefined }));
+      items.forEach(({ seg, res }) => {
         const rangesText = seg.ranges.map((r) => r.raw).join(', ');
         const key = [row.opstina, seg.raw].join('|');
         const seen = rows.get(key);
@@ -112,7 +116,6 @@ export function buildLabels(
         let resolvedBy = '';
         let score = '';
         let candidates = '';
-        const res = resolutions?.[i];
         if (res) {
           kind = res.kind;
           proposed = (res.street ?? res.settlement)?.name ?? '';

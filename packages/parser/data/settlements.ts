@@ -20,4 +20,8 @@ export const EXTRA_SETTLEMENTS: readonly ExtraSettlement[] = [
     municipality: 'niska banja',
     alts: ['Бојаниних вода'], // "делови ... Бојаниних вода" (genitive plural)
   },
+  // Коломаце: named in the row of Пантелеј of 10 Nov 2026 beside Горњи/Доњи Матејевац and Кнез Село
+  // ("делови Доњег Матејевца, Горњег Матејевца, Коломаце, Кнез Села"); OSM has no place for it. A
+  // locality of Пантелеј is an assumption (the row is Пантелеј) for the owner to confirm.
+  { name: 'Коломаце', kind: 'locality', municipality: 'pantelej' },
 ];

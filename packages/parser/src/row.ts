@@ -1,5 +1,6 @@
 import { StreetIndex } from './gazetteer.ts';
 import type { NisMunicipality, NisSettlement, NisStreet } from './osm.ts';
+import { generateForms } from './forms.ts';
 import { normalizeName } from './normalize.ts';
 import { Resolver, type LadderStep } from './resolve.ts';
 import type { Segment } from './split.ts';
@@ -41,7 +42,8 @@ export interface SegmentResolution {
  * streets already resolved on the row are the spatial context for the segments the cheaper steps
  * could not place: pass 1 has no context, pass 2 retries the unresolved ones with the row's streets.
  */
-export function resolveRow(segments: readonly Segment[], deps: RowDeps): SegmentResolution[] {
+export function resolveRow(rowSegments: readonly Segment[], deps: RowDeps): SegmentResolution[] {
+  const segments = rowSegments.flatMap((seg) => splitDashed(seg, deps));
   const out: SegmentResolution[] = segments.map((segment) => ({
     segment,
     kind: segment.village ? 'village' : 'street',
@@ -64,6 +66,7 @@ export function resolveRow(segments: readonly Segment[], deps: RowDeps): Segment
       aliases: deps.aliases,
       addressNumbers: deps.addressNumbers,
       anchors: withAnchors ? [...anchors, ...extra] : undefined,
+      settlement: res.segment.settlement ? normalizeName(res.segment.settlement) : undefined,
     });
     if (r.by === 'ambiguous')
       undecided.set(
@@ -110,11 +113,20 @@ export function resolveRow(segments: readonly Segment[], deps: RowDeps): Segment
   // on the real pages of 28 Oct 2026). A real street always wins; only an unresolved segment with
   // no street accepted falls through to the settlement list and its reviewed aliases.
   out.forEach((res) => {
-    if (res.kind !== 'street' || res.street || res.by === 'ambiguous') return;
+    if (res.kind !== 'street') return;
     const norm = normalizeName(res.segment.name);
+    // A street that was only guessed (fuzzy, scored, placed, ambiguous) gives way to a settlement
+    // whose name the segment is exactly, in some case form: "Мрамора" is the village Мрамор, not
+    // the streets Мраморска. A street that is named so (in any form) always wins.
+    if (res.street || res.by === 'ambiguous') {
+      if (!['fuzzy', 'scored', 'placed', 'ambiguous'].includes(res.by)) return;
+      if (isNameOfAny(res, norm)) return;
+    }
     const pinned = deps.settlementAliases?.get(norm);
     const r = pinned ? null : deps.settlements.resolve(norm);
-    if (pinned || r?.street) {
+    if (pinned || (r?.street && (!res.street || r.by === 'exact' || r.by === 'form'))) {
+      res.street = null;
+      res.score = null;
       res.kind = 'village';
       res.candidates = [];
     }
@@ -145,4 +157,39 @@ export function resolveRow(segments: readonly Segment[], deps: RowDeps): Segment
     }
   });
   return out;
+}
+
+// Does the segment read as the name of one of the streets the ladder is undecided between?
+function isNameOfAny(res: SegmentResolution, norm: string): boolean {
+  const names = [
+    res.street?.name,
+    ...(res.street?.altNorms ?? []),
+    ...res.candidates.map((c) => c.name),
+  ];
+  return names.some((n) => n !== undefined && generateForms(normalizeName(n)).includes(norm));
+}
+
+/**
+ * "Синдикални станови - Дурлан (4)": two streets joined by a dash, when the whole is no street
+ * but each half is ("Зорана Радосављевића - Чупе" is one name and is left alone).
+ */
+function splitDashed(seg: Segment, deps: RowDeps): Segment[] {
+  const m = /^(.+?)\s+[-–]\s+(.+)$/.exec(seg.name);
+  if (!m || seg.village) return [seg];
+  const ctx = { municipality: deps.municipality };
+  const known = (name: string) => {
+    const by = deps.resolver.resolve(normalizeName(name), ctx).by;
+    return by !== 'unresolved' && by !== 'fuzzy' && by !== 'scored';
+  };
+  const whole = deps.resolver.resolve(normalizeName(seg.name), ctx).by;
+  if (whole !== 'unresolved') return [seg];
+  const left = (m[1] ?? '').trim();
+  const right = (m[2] ?? '').trim();
+  if (!known(left) || !known(right)) return [seg];
+  // Each half keeps its own piece of the raw text (the review sheet keys a segment by it).
+  const at = seg.raw.indexOf(right);
+  return [
+    { ...seg, raw: left, name: left, ranges: [] },
+    { ...seg, raw: at >= 0 ? seg.raw.slice(at) : right, name: right },
+  ];
 }

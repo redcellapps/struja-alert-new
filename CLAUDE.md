@@ -67,6 +67,8 @@ Every `pnpm test` run writes JUnit and coverage reports to `test-results/<packag
 ## Phase 1 gate and labels
 
 - `pnpm --filter @struja/scripts label-sample` rebuilds `fixtures/labels.csv` and `packages/parser/data/aliases.json` from the saved fixtures. It never loses a review: `confirmed`/`notes` carry over and reviewed aliases are kept.
+- `EDS_EXTRA_DIR=<folder>` makes `label-sample` (and `review-labels`) read more slots than `fixtures/eds/`: extract the `eds` folder of `fixtures-collect` outside the repo (`git archive origin/fixtures-collect eds | tar -x -C <tmp>`) and point it there, as `gate-report.yml` does in CI. Do not copy those slots into `fixtures/eds/` on main.
+- `pnpm --filter @struja/scripts review-labels [--by Name] [--port 4173] [--open]` serves a local review page (127.0.0.1) for `fixtures/labels.csv`: one segment at a time with the whole EDS cell and the proposal; `c` correct, `1`–`9` another candidate, `w` wrong (type the street), `n` no street, `s` skip, `u` undo; it writes `confirmed`/`notes` into the file and shows "N of 200 confirmed". Starts in about 20 s (it reads the saved pages).
 - `pnpm --filter @struja/scripts gate-report` measures the gate on in-scope rows only, with the sample size and a 95% lower bound. Re-run weekly (a workflow does it).
 - Scoring weights and thresholds in `packages/parser/data/scoring.ts` are provisional: freeze them only after the gate passes and before the Phase 5 live run.
 - `pnpm --filter @struja/scripts synthetic-eval` is a SYNTHETIC stress test; never quote it as a measurement on real data.

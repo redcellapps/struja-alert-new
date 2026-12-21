@@ -1,48 +1,81 @@
-# Handoff to a new PC (23 Nov 2026)
+# Phase 1 gate: parser misses fixed, review screen, re-measurement on everything collected (2026-12-21)
 
-Requested: push `504f334`, commit the uncommitted widget work to `wip/widget` and push it, write `docs/setup-new-pc.md` on main and push it, list what is not on GitHub. Done; stopped here.
+Branch `main`. Nothing from the widget (`wip/widget`) is in this step. The commit of this step is listed under "Pushed" below.
 
-## Commits and pushes
+## 1. Measurement
 
-| Branch       | Commit                      | What                                                                                                                                                     | Pushed |
-| ------------ | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
-| `main`       | `504f334`                   | Report: watchdog fix and the 31 Oct 07 slot (approved push)                                                                                              | yes    |
-| `wip/widget` | `0bd1942` (on `504f334`)    | WIP Phase 4 step 4: the Android widget, as-is. Commit message says it is unfinished and that lint, typecheck and tests were not run for it and may fail. | yes    |
-| `main`       | the commit with this report | `docs/setup-new-pc.md` and this report                                                                                                                   | yes    |
+Read from the `fixtures-collect` branch into a folder outside the repo (`EDS_EXTRA_DIR`, see below), 120 snapshots, 22 Oct to 21 Dec. Nothing was copied into `fixtures/eds/`.
 
-`main` does not contain the widget work. The working tree of the old PC is clean on `main`. No stashes, no other local branches, no unpushed commits.
+|                               | before the fixes | after            |
+| ----------------------------- | ---------------- | ---------------- |
+| in-scope street segments      | 330              | **316**          |
+| in-scope village segments     | 12               | 27               |
+| resolved automatically        | 293 (88.8 %)     | **302 (95.6 %)** |
+| ambiguous (all told "Moguće") | 8                | 5                |
+| unresolved                    | 29               | 9                |
+| confirmed by review           | 10               | 10               |
 
-`wip/widget` holds: the module `apps/mobile/modules/struja-widget` (Kotlin, Glance), `src/widget/`, the wiring in the alarms, push task, 15-minute refresh and delete-data, `widget.*` i18n keys, `__tests__/widget.test.ts`, `docs/widget.md`, decision 16 in `docs/phase4-plan.md`, the CLAUDE.md layout line, and 25 uncompressed screenshots in `docs/screens/android/phase4/` (about 34 MB in that folder).
+Your 23 Nov figure (194 segments, 90.2 %) and these are not the same sample: four more weeks of pages. The 15 segments that moved from the street column to the village column ("делови Мрамора", "део Трупала", "део Јелашнице", "делови Чамурлије", the genitive Матејевац/Међурово names, ...) are why the street count fell and the village count rose.
 
-## Tests
+**Read this honestly.** The verdict is still `INSUFFICIENT_SAMPLE`: 10 confirmed of the 200 needed. The 95.6 % is the share that got an automatic answer, not a share that is right; precision (8/8, lower bound 67.6 %) rests on 8 reviewed rows. And the parser was tuned on these very rows, so the rate is not an independent test: it shows the listed misses are gone, nothing more. The gate can only be judged after about 190 more reviews with the new screen.
 
-Not run in this step (nothing in the code changed on `main`; the widget commit was made as-is on request). Last known state of the widget work (30 Oct): jest 395 passing in the app, typecheck and lint green; full `pnpm test` not run on it.
+## 2. Parser fixes (all with a regression test on the real rows: `packages/parser/test/dec-misses.test.ts`, 11 tests)
 
-## `docs/setup-new-pc.md`
+- **Settlement names in the genitive** (Доњег/Горњег Матејевца, Доњег/Горњег Међурова, Кнез Села): the case generator now makes `-eg/-em` forms for soft adjective stems (донји → доњег, доње → доњег) and, besides inflecting every word, also the form where only the last word is inflected ("Кнез Села", a first word that stays as it is). Result: village `Доњи Матејевац`, `Горњи Матејевац`, `Доње Међурово`, `Горње Међурово`, `Кнез Село`.
+- **Коломаце**: not in OSM (no place node). Added to the hand-kept list `packages/parser/data/settlements.ts` as a `locality` of Пантелеј, no coordinates, like Бојанине воде. **The municipality is my assumption** (the row is Пантелеј, next to the Matejevac villages): please confirm or correct.
+- **"Ђорђа Стаменковића у Доњој Врежини"**: the segment is cut at "у <Settlement>"; the street is looked up and the settlement is kept as a hint that chooses between streets of one name (checked in every case form). Same for "Владимира Паскаљевића у Нишкој Бањи" and "Винтерове у Насељу 9. Мај".
+- **"Доњи Комрен - делови улица Младости"**: the settlement before the dash is the hint, the street is Младости of Доњи Комрен. **"Победе (Габровац)"**: a capitalised word in brackets that is not a house number is the settlement hint (it now places Победе in Габровац).
+- **"Синдикални станови - Дурлан (4)"**: when the whole is no street and each half is, they are two segments, the number goes to Дурлан. "Зорана Радосављевића – Чупе" (one name) is left alone, with a test.
+- **"Горичке улице"** (and "Борске/Бохињске улице"): a trailing "улице" is dropped by the heuristic step.
+- **Numbers**: "Кованлучке трећи прилаз" is `Кованлучка 3. прилаз`, "Габровачког пута 2.део" is `Габровачки пут 2. део`: forms where only the words before the first number are inflected.
+- **Лепеничке** (why it stayed unresolved): the street Лепеничка scored 0.99, but two other streets (Гетеова, Царице Милице, both Доња Врежина) carry "Лепеничка" as an old or alternative OSM name, so they scored 1.0 on similarity and 0.91 overall, less than the 0.1 margin behind. A street that has the name as its own name now beats streets that only had it as an alt/old name. Side effect to know: an outage written with a street's _old_ name still finds that street unless another street has that name as its own.
+- **Мрамора**: street guesses (fuzzy, scored, placed, ambiguous) now give way to a settlement the text equals exactly in some case form; a street whose own name is the text always wins. "Мрамора" is the village Мрамор.
+- **Found on the way:** `buildLabels` matched resolutions to segments by position. With a segment that splits in two (above), every later proposal in the row moved one place (Живорада Костића Моравца came out as Дурлан). It now follows the resolutions; regression test in `scripts/test/labels.test.ts`. The server already used the resolutions directly.
 
-Covers: exact versions (Node 24.15.0, pnpm 12.14.0, Microsoft OpenJDK 17.0.20.1, Android Studio 2026.2, SDK packages with build-tools 37.0.0 / NDK 27.1.12297006 / CMake 3.22.1 / platforms 37.0 and 36, AVD `Pixel_10_Pro` on API 37 Google Play x86_64 with 2 GB RAM, Docker Desktop 4.95.0, gh 2.103.0, Maestro 2.12.0, eas-cli); the git-ignored files and where each comes from; `.wslconfig` (4 GB) and the Gradle/Kotlin caps; clone to app on the emulator and on the phone against the local server; Claude Code's memory and settings and how to copy them.
+Changes you may want to look at in `fixtures/labels.csv` (diff against the sheet before): 33 in-scope rows changed their proposal or their kind compared with the sheet built before the fixes (15 of them from street to village); I read the list, no change looked wrong.
 
-## Decisions / things to know
+## 3. What is still unresolved (14 of 316)
 
-1. **eas-cli version mismatch on the old PC:** installed 25.3.0, but `apps/mobile/eas.json` requires `>= 27.1.0`. The doc says to install the current eas-cli on the new PC. Not needed for local dev, only for EAS builds.
-2. **Debug signing:** a new PC generates `apps/mobile/android/app/debug.keystore` at prebuild. If installing over the app already on the phone fails with a signature error, copy that file from the old PC or uninstall the app first (it loses its saved addresses). The doc says so.
-3. **Claude memory:** the note `widget-step4-in-progress.md` was updated to point at `wip/widget` / `0bd1942`. Copy `C:\Users\<you>\.claude\projects\C--sa\memory\` to the new PC (same repo path `C:\sa` keeps the folder name).
+Not parser problems, mostly:
 
-## What is NOT on GitHub after this
+- **Not in the OSM snapshots** (the gazetteer has no such street or place): Стружишта (2 rows, seen 25 times), Ботаничке (2 rows, Нишка бања), Рибарске. These need the gazetteer or an alias with a place, not code.
+- **"Косовке девојке са првим, другим и трећим прилазом"**: the comma list splits it into "Косовке девојке са првим", "другим", "трећим прилазом"; the words belong to the street. A split rule for "<street> са првим, другим и трећим прилазом" is the fix; I did not do it (3 rows, seen 3 times).
+- **"Булевара Св. Цара Константина"**: `Св.` expands to the nominative "свети", the street has the genitive "Светог". Needs a case-blind comparison for that word.
+- **Ambiguous by design (5)**: Горњоматејевачке, Студеничке (you reviewed these as ambiguous), Зорана Радосављевића – Чупе (Пантелеј or Доња Врежина), 7. Јула (Поповац or Хум), Игманске улице (Палилула or Габровац). All candidates are told "Moguće".
 
-Needed on the new PC (copy over a private channel or recreate; section 4 of the doc):
+## 4. The review screen
 
-- `.env` (repo root): secrets (`ADMIN_TOKEN`, `EXPO_ACCESS_TOKEN`, `SCRAPER_CONTACT_EMAIL`) plus `DATABASE_URL`, `ADMIN_IP_ALLOWLIST`.
-- `apps/mobile/google-services.json` (Firebase console or copy).
-- Claude Code state: `C:\Users\<you>\.claude\projects\C--sa\memory\` (2 notes + `MEMORY.md`), optionally the session transcripts there, `~\.claude\settings.json` and `settings.local.json`. Not the login file.
+`pnpm --filter @struja/scripts review-labels [--by Name] [--port 4173] [--open]`, then open the printed address. One segment at a time: the raw segment highlighted in its whole EDS cell, the ladder's proposal with its step and score, the candidates numbered. Keys: `c` correct, `1`–`9` another candidate, `w` wrong (type the right street, Enter), `n` no street, `s` skip, `u` undo. It writes `confirmed`/`notes` into `fixtures/labels.csv` at each answer ("reviewed by Milan <date>"; `--by` changes the name) and shows "N of 200 confirmed" (the gate's own count: in-scope street segments). Weakest answers come first (unresolved, ambiguous, scored, fuzzy, heuristic, then placed/form, then exact). Village rows are in the queue too and are not counted for the gate. Starts in about 20 s (it reads the saved pages). Tested: state, answer and undo through the HTTP interface (the file was identical afterwards) and the page script parses; I did not click through it in a browser.
 
-Machine setup, not files to carry (all written into the doc): `~\.wslconfig`, the AVD, the Android SDK, `C:\tools\maestro`, the phone's USB-debugging authorisation (the new PC has a new adb key, the phone asks again).
+To rebuild the sheet on everything collected (as CI does, without touching `fixtures/eds/`):
 
-Lost unless copied, and not needed:
+```
+git fetch origin fixtures-collect
+git archive origin/fixtures-collect eds | tar -x -C <folder outside the repo>
+EDS_EXTRA_DIR=<folder>/eds pnpm --filter @struja/scripts label-sample
+EDS_EXTRA_DIR=<folder>/eds pnpm --filter @struja/scripts review-labels
+```
 
-- Local Postgres data (Docker volume `dbdata`): rebuilt by migrations, gazetteer import and `dev:scrape`; the phone's subscriptions register again.
-- `.dev/eds/` and the `.dev-*.log` files (rebuilt by `dev:fixtures`).
-- Generated `apps/mobile/android/` (including `debug.keystore`, see above), `node_modules`, `.turbo`, `test-results/`, the widget module's `android/build/`.
-- Working screenshots, git-ignored by design: `docs/screens/android/step4`, `step6` to `step11`, `step10b`, `design-review`, `design-review-v2` (about 116 MB). Only the final QA set is committed.
+`fixtures/labels.csv` now has 1,230 distinct segments (was 280) and `aliases.json` 106 entries (was 21); 306 in-scope street rows wait for review, your 10 reviews are kept.
 
-Elsewhere and unaffected: the `fixtures-collect` branch and the hourly collector on GitHub Actions (secret `SCRAPER_CONTACT_EMAIL` in the repo settings), EAS credentials (FCM key) on expo.dev.
+## 5. Collector issue
+
+Issue #1 ("too few EDS fixtures on 2026-12-01") is **closed with a note**. It had been commented on for 1, 3, 9, 11, 14 and 15 Dec; the cause is the late or missing GitHub scheduled runs, not the collector. 22 Oct to 21 Dec: 56 days, 18 with three slots, 26 with two, 12 with one. The watchdog keeps running and opens a new issue if a day falls below two again. **Decision for you (optional):** an external trigger calling `workflow_dispatch` would lift the one-slot days; one slot a day is enough for the gate.
+
+## 6. Checks
+
+`pnpm lint` 0 warnings · `pnpm typecheck` green · `pnpm test` exit 0: parser **190** (+11 new, +1 changed, 3 todo), scripts **69** (+1), server 279, shared 23, mobile 24 (+6 live skipped). Docker was started for the server tests.
+
+Files: `packages/parser/src/{forms,resolve,row,split}.ts`, `packages/parser/data/settlements.ts`, `packages/parser/test/dec-misses.test.ts`, `scripts/src/{review-labels,label-sample}.ts`, `scripts/src/labels/build.ts`, `scripts/package.json`, `fixtures/labels.csv`, `packages/parser/data/aliases.json`, `CLAUDE.md` (the two new commands).
+
+## 7. Pushed / not pushed
+
+Committed and pushed to `main` as one commit (you approved it for step A). The widget stays on `wip/widget` (`0bd1942`) untouched; step B has **not** started.
+
+## Decisions needed
+
+1. Коломаце: a locality of Пантелеј, yes or no.
+2. Review the sheet: about 190 more confirmed street segments are needed before the gate can pass or fail.
+3. Whether to fix the three small things in section 3 (the "са првим, другим и трећим прилазом" list, `Св.` in the genitive; Стружишта/Ботаничка/Рибарска need the gazetteer).
+4. Optional: the external collector trigger.
+5. OK for step B (the widget).

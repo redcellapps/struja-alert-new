@@ -142,3 +142,34 @@ describe('rowInScope', () => {
     expect(rowInScope('Beograd', row('Палилула'))).toBe(false);
   });
 });
+
+describe('a segment the resolver splits in two', () => {
+  it('gives each half its own row and keeps the rows after it in step (21 Dec 2026)', () => {
+    // "Синдикални станови - Дурлан (4)" is two streets; the row used to be zipped by position, which
+    // moved every later proposal one place (Живорада Костића Моравца came out as Дурлан).
+    const page = {
+      title: '',
+      date: null,
+      tableFound: true,
+      rows: [
+        {
+          ogranak: 'Ниш',
+          opstina: 'Пантелеј',
+          vreme: '',
+          ulice:
+            'делови Алексе Маркишића (1-28), Синдикални станови - Дурлан (4), Живорада Костића Моравца (18,24,35);',
+          startsAt: null,
+          endsAt: null,
+        },
+      ],
+    };
+    const out = buildLabels([{ slot: 's', city: 'Nis', page }], gazetteer);
+    expect(out.map((r) => [r.segment_name, r.proposed])).toEqual([
+      ['Алексе Маркишића', 'Алексе Маркишића'],
+      ['Синдикални станови', 'Синдикални станови'],
+      ['Дурлан', 'Дурлан'],
+      ['Живорада Костића Моравца', 'Живорада Костића Моравца'],
+    ]);
+    expect(out[2]?.ranges).toBe('4');
+  });
+});

@@ -7,6 +7,20 @@
     "confidence": 1
   },
   {
+    "raw": "Авноја",
+    "raw_norm": "avnoja",
+    "street": "АВНОЈ-а",
+    "source": "scored",
+    "confidence": 0.86
+  },
+  {
+    "raw": "Бањалучке",
+    "raw_norm": "banjalucke",
+    "street": "Бањалучка",
+    "source": "form",
+    "confidence": 1
+  },
+  {
     "raw": "Белопаланчке",
     "raw_norm": "belopalancke",
     "street": "Белопаланачка",
@@ -21,9 +35,65 @@
     "confidence": 0.8
   },
   {
+    "raw": "Бохињске улице",
+    "raw_norm": "bohinjske ulice",
+    "street": "Бохињска",
+    "source": "scored",
+    "confidence": 0.81
+  },
+  {
+    "raw": "Бојничке",
+    "raw_norm": "bojnicke",
+    "street": "Бојничка",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Борислава Прекића",
+    "raw_norm": "borislava prekica",
+    "street": "Борислава Пекића",
+    "source": "scored",
+    "confidence": 0.87
+  },
+  {
+    "raw": "Борске улице",
+    "raw_norm": "borske ulice",
+    "street": "Борска",
+    "source": "heuristic",
+    "confidence": 0.8
+  },
+  {
     "raw": "Божидарчеве",
     "raw_norm": "bozidarceve",
     "street": "Божидарчева",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Браће Илић",
+    "raw_norm": "brace ilic",
+    "street": "Браће Илића",
+    "source": "heuristic",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Браће Јанковић",
+    "raw_norm": "brace jankovic",
+    "street": "Браће Јанковића",
+    "source": "scored",
+    "confidence": 0.97
+  },
+  {
+    "raw": "Брачке",
+    "raw_norm": "bracke",
+    "street": "Брачка",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Бубањске",
+    "raw_norm": "bubanjske",
+    "street": "Бубањска",
     "source": "form",
     "confidence": 1
   },
@@ -37,11 +107,46 @@
     "reviewed_at": "2026-10-22"
   },
   {
+    "raw": "Бул. 12. фебруара",
+    "raw_norm": "bulevar 12 februara",
+    "street": "Булевар 12. фебруар",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Булевара Медијане",
+    "raw_norm": "bulevara medijane",
+    "street": "Булевар Медијана",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Булевара Шабана Бајрамовића",
+    "raw_norm": "bulevara sabana bajramovica",
+    "street": "Булевар Шабана Бајрамовића",
+    "source": "fuzzy",
+    "confidence": 0.8
+  },
+  {
     "raw": "Булевара Св. Пантелејмона",
     "raw_norm": "bulevara sveti pantelejmona",
     "street": "Булевар Светог Пантелејмона",
     "source": "scored",
     "confidence": 0.88
+  },
+  {
+    "raw": "Чамурлије",
+    "raw_norm": "camurlije",
+    "street": "Чамурлијска",
+    "source": "scored",
+    "confidence": 0.83
+  },
+  {
+    "raw": "Чамурлијског пута",
+    "raw_norm": "camurlijskog puta",
+    "street": "Чамурлијска",
+    "source": "scored",
+    "confidence": 0.83
   },
   {
     "raw": "Чегарске",
@@ -53,6 +158,62 @@
     "reviewed_at": "2026-10-22"
   },
   {
+    "raw": "Церске",
+    "raw_norm": "cerske",
+    "street": "Церска",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Дерокове",
+    "raw_norm": "derokove",
+    "street": "Дерокова",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Ђердапске",
+    "raw_norm": "djerdapske",
+    "street": "Ђердапска",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Др Веселина Крајачића",
+    "raw_norm": "doktor veselina krajacica",
+    "street": "Др Веселина Крајчића",
+    "source": "scored",
+    "confidence": 0.85
+  },
+  {
+    "raw": "Драгачевске",
+    "raw_norm": "dragacevske",
+    "street": "Драгачевска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Драинчеве",
+    "raw_norm": "drainceve",
+    "street": "Драинчева",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Дравске",
+    "raw_norm": "dravske",
+    "street": "Дравска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Дреновачке",
+    "raw_norm": "drenovacke",
+    "street": "Дреновачка",
+    "source": "form",
+    "confidence": 1
+  },
+  {
     "raw": "Друга Нишавска прилаз два",
     "raw_norm": "druga nisavska prilaz dva",
     "street": "Друга Нишавска прилаз 2",
@@ -60,6 +221,62 @@
     "confidence": 0.8,
     "reviewed": true,
     "reviewed_at": "2026-10-22"
+  },
+  {
+    "raw": "Друге Нишавске",
+    "raw_norm": "druge nisavske",
+    "street": "Друга Нишавска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Епископске",
+    "raw_norm": "episkopske",
+    "street": "Епископска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Габровачке реке",
+    "raw_norm": "gabrovacke reke",
+    "street": "Габровачка река",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Габровачког пута",
+    "raw_norm": "gabrovackog puta",
+    "street": "Габровачки пут",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Габровачког пута 2.део",
+    "raw_norm": "gabrovackog puta 2 deo",
+    "street": "Габровачки пут 2. део",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Ген. Милојка Лешајанина",
+    "raw_norm": "general milojka lesajanina",
+    "street": "Генерала Милојка Лешјанина",
+    "source": "scored",
+    "confidence": 0.83
+  },
+  {
+    "raw": "Горичке",
+    "raw_norm": "goricke",
+    "street": "Горичка",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Горичке улице",
+    "raw_norm": "goricke ulice",
+    "street": "Горичка",
+    "source": "heuristic",
+    "confidence": 0.8
   },
   {
     "raw": "Горњоматејевачке",
@@ -71,6 +288,76 @@
     "reviewed_at": "2026-10-22"
   },
   {
+    "raw": "Хајдук Вељкове",
+    "raw_norm": "hajduk veljkove",
+    "street": "Хајдук Вељкова",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Хиландарске",
+    "raw_norm": "hilandarske",
+    "street": "Хиландарска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Илинденске",
+    "raw_norm": "ilindenske",
+    "street": "Илинденска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Јасеновачке",
+    "raw_norm": "jasenovacke",
+    "street": "Јасеновачка",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Јелашнице",
+    "raw_norm": "jelasnice",
+    "street": "Јелашничка",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Југ Богданове",
+    "raw_norm": "jug bogdanove",
+    "street": "Југ Богданова",
+    "source": "scored",
+    "confidence": 0.87
+  },
+  {
+    "raw": "Калач Брда",
+    "raw_norm": "kalac brda",
+    "street": "Калач брдо",
+    "source": "scored",
+    "confidence": 0.88
+  },
+  {
+    "raw": "Книнске",
+    "raw_norm": "kninske",
+    "street": "Книнска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Књажевачке",
+    "raw_norm": "knjazevacke",
+    "street": "Књажевачка",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Колубарске",
+    "raw_norm": "kolubarske",
+    "street": "Колубарска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
     "raw": "Космајске",
     "raw_norm": "kosmajske",
     "street": "Космајска",
@@ -80,11 +367,53 @@
     "reviewed_at": "2026-10-22"
   },
   {
+    "raw": "Кованлучке",
+    "raw_norm": "kovanlucke",
+    "street": "Кованлучка",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Кованлучке четврти прилаз",
+    "raw_norm": "kovanlucke cetvrti prilaz",
+    "street": "Кованлучка 4. прилаз",
+    "source": "fuzzy",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Кованлучке други прилаз",
+    "raw_norm": "kovanlucke drugi prilaz",
+    "street": "Кованлучка 2. прилаз",
+    "source": "heuristic",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Кованлучке трећи прилаз",
+    "raw_norm": "kovanlucke treci prilaz",
+    "street": "Кованлучка 3. прилаз",
+    "source": "heuristic",
+    "confidence": 0.8
+  },
+  {
     "raw": "Ледене Стене (1-33;",
     "raw_norm": "ledene stene 1 33",
     "street": "Ледена стена",
     "source": "heuristic",
     "confidence": 0.8
+  },
+  {
+    "raw": "Лепеничке",
+    "raw_norm": "lepenicke",
+    "street": "Лепеничка",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Мачванске",
+    "raw_norm": "macvanske",
+    "street": "Мачванска",
+    "source": "form",
+    "confidence": 1
   },
   {
     "raw": "Маријана Бадела",
@@ -103,11 +432,144 @@
     "reviewed_at": "2026-10-22"
   },
   {
+    "raw": "Мавровске",
+    "raw_norm": "mavrovske",
+    "street": "Мавровска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Мишарске",
+    "raw_norm": "misarske",
+    "street": "Мишарска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
     "raw": "Мокрањчеве",
     "raw_norm": "mokranjceve",
     "street": "Мокрањчева",
     "source": "form",
     "confidence": 1
+  },
+  {
+    "raw": "Нишавске",
+    "raw_norm": "nisavske",
+    "street": "Нишавска",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Његошеве",
+    "raw_norm": "njegoseve",
+    "street": "Његошева",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Обреновићеве",
+    "raw_norm": "obrenoviceve",
+    "street": "Обреновићева",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Озренске",
+    "raw_norm": "ozrenske",
+    "street": "Озренска",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Паје Моргановића",
+    "raw_norm": "paje morganovica",
+    "street": "Паје Маргановића",
+    "source": "scored",
+    "confidence": 0.83
+  },
+  {
+    "raw": "Пантелејске",
+    "raw_norm": "pantelejske",
+    "street": "Пантелејска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Прешевске",
+    "raw_norm": "presevske",
+    "street": "Прешевска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Прибојске",
+    "raw_norm": "pribojske",
+    "street": "Прибојска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Пријездине",
+    "raw_norm": "prijezdine",
+    "street": "Пријездина",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Пролетерске",
+    "raw_norm": "proleterske",
+    "street": "Пролетерска",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Саве Петковића",
+    "raw_norm": "save petkovica",
+    "street": "Саве Петковић",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Шекспирове",
+    "raw_norm": "sekspirove",
+    "street": "Шекспирова",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Скадарске",
+    "raw_norm": "skadarske",
+    "street": "Скадарска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Смедеревске",
+    "raw_norm": "smederevske",
+    "street": "Смедеревска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Сокобањске",
+    "raw_norm": "sokobanjske",
+    "street": "Сокобањска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Србињске",
+    "raw_norm": "srbinjske",
+    "street": "Србињска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Станка Власотинчана",
+    "raw_norm": "stanka vlasotincana",
+    "street": "Станка Власотинчанина",
+    "source": "scored",
+    "confidence": 0.89
   },
   {
     "raw": "Старе Железничке Колоније",
@@ -128,11 +590,32 @@
     "reviewed_at": "2026-10-22"
   },
   {
+    "raw": "Шумадијске",
+    "raw_norm": "sumadijske",
+    "street": "Шумадијска",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Сувоборске",
+    "raw_norm": "suvoborske",
+    "street": "Сувоборска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
     "raw": "Таковске",
     "raw_norm": "takovske",
     "street": "Таковска",
     "source": "placed",
     "confidence": 0.8
+  },
+  {
+    "raw": "Темске",
+    "raw_norm": "temske",
+    "street": "Темска",
+    "source": "form",
+    "confidence": 1
   },
   {
     "raw": "Требињске",
@@ -144,11 +627,81 @@
     "reviewed_at": "2026-10-22"
   },
   {
+    "raw": "Трг 14. октобра",
+    "raw_norm": "trg 14 oktobra",
+    "street": "Трг 14. октобар",
+    "source": "scored",
+    "confidence": 0.89
+  },
+  {
+    "raw": "Трга Краља Милана",
+    "raw_norm": "trga kralja milana",
+    "street": "Трг краља Милана",
+    "source": "fuzzy",
+    "confidence": 0.8
+  },
+  {
     "raw": "Трга Павла Стојковића",
     "raw_norm": "trga pavla stojkovica",
     "street": "Трг Павла Стојковића",
     "source": "fuzzy",
     "confidence": 0.8
+  },
+  {
+    "raw": "Трга Републике",
+    "raw_norm": "trga republike",
+    "street": "Трг републике",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Трга Републике у Нишкој Бањи",
+    "raw_norm": "trga republike u niskoj banji",
+    "street": "Трг републике",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Трупала",
+    "raw_norm": "trupala",
+    "street": "Трупалска",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Учитељ Милине",
+    "raw_norm": "ucitelj miline",
+    "street": "Учитељ Милина",
+    "source": "heuristic",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Ужичке",
+    "raw_norm": "uzicke",
+    "street": "Ужичка",
+    "source": "placed",
+    "confidence": 0.8
+  },
+  {
+    "raw": "Винарске",
+    "raw_norm": "vinarske",
+    "street": "Винарска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Виничке",
+    "raw_norm": "vinicke",
+    "street": "Виничка",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Винтерове",
+    "raw_norm": "vinterove",
+    "street": "Винтерова",
+    "source": "form",
+    "confidence": 1
   },
   {
     "raw": "Винтерове у Насељу 9. Мај",
@@ -158,10 +711,52 @@
     "confidence": 0.8
   },
   {
+    "raw": "Византијског булевара",
+    "raw_norm": "vizantijskog bulevara",
+    "street": "Византијски булевар",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Владимира Паскаљевића у Нишкој Бањи",
+    "raw_norm": "vladimira paskaljevica u niskoj banji",
+    "street": "Владимира Паскаљевића",
+    "source": "scored",
+    "confidence": 0.83
+  },
+  {
+    "raw": "Врежинског Булевара",
+    "raw_norm": "vrezinskog bulevara",
+    "street": "Врежински булевар",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Вучјанске",
+    "raw_norm": "vucjanske",
+    "street": "Вучјанска",
+    "source": "form",
+    "confidence": 1
+  },
+  {
     "raw": "Железничке Колоније",
     "raw_norm": "zeleznicke kolonije",
     "street": "Железничка колонија",
     "source": "form",
     "confidence": 1
+  },
+  {
+    "raw": "Жичке",
+    "raw_norm": "zicke",
+    "street": "Жичка",
+    "source": "form",
+    "confidence": 1
+  },
+  {
+    "raw": "Златиборске",
+    "raw_norm": "zlatiborske",
+    "street": "Златиборска",
+    "source": "placed",
+    "confidence": 0.8
   }
 ]

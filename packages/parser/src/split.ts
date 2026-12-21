@@ -45,6 +45,8 @@ function splitTop(text: string, sep: RegExp): string[] {
 const PREFIX = /^(?:делови\s+улица|делови|део\s+улице|део\s+улица|дела|део|улице|улица|ул\.?)\s+/i;
 const SETTLEMENT_BLOCK = /^(?:насеље|naselje)\s+(.+?)(?:\s+[-–]\s+|\s*:\s+)(.*)$/i;
 const SETTLEMENT_LIST = /^(?:насеља|naselja)\s*:\s*(.*)$/i;
+const LOCATIVE = /^(.+?)\s+у\s+(\p{Lu}.*)$/u;
+const DASH_PART = /^(.+?)\s+[-–]\s+((?:делови|део|дела)\s+.+)$/i;
 const VILLAGE_PART = /^(?:део\s+села|део\s+насеља)\s+(.*)$/i;
 
 function stripPrefixes(name: string): { name: string; partial: boolean } {
@@ -117,8 +119,35 @@ function processItems(text: string, settlement: string | null, out: Segment[]): 
     }
     const village = VILLAGE_PART.exec(body);
     const { head, inner } = takeParens(village ? (village[1] ?? '') : body);
-    const { name, partial } = stripPrefixes(head);
-    if (!name) continue;
+    const stripped = stripPrefixes(head);
+    if (!stripped.name) continue;
+    let name = stripped.name;
+    let partial = stripped.partial;
+    let where = settlement;
+    // "Ђорђа Стаменковића у Доњој Врежини": the street, then where it is (locative of a settlement).
+    const loc = LOCATIVE.exec(name);
+    if (loc) {
+      name = (loc[1] ?? '').trim();
+      where ??= (loc[2] ?? '').trim();
+    }
+    // "Победе (Габровац)": a settlement in the brackets, not house numbers.
+    if (
+      inner !== null &&
+      /^\p{Lu}[\p{L}\s.-]*$/u.test(inner.trim()) &&
+      parseRanges(inner).length === 0
+    ) {
+      where ??= inner.trim();
+    }
+    // "Доњи Комрен - делови улица Младости": the settlement, a dash, then the part of a street.
+    const dash = DASH_PART.exec(name);
+    if (dash) {
+      const right = stripPrefixes((dash[2] ?? '').trim());
+      if (right.partial && right.name) {
+        where ??= (dash[1] ?? '').trim();
+        name = right.name;
+        partial = true;
+      }
+    }
     // "делови A и B" / "део села A, B": the head's prefix applies to every item in the chunk.
     if (out.length === firstIndex) {
       headPartial = partial || village !== null;
@@ -127,7 +156,7 @@ function processItems(text: string, settlement: string | null, out: Segment[]): 
     const seg: Segment = {
       raw: piece,
       name,
-      settlement,
+      settlement: where,
       partial: partial || village !== null || headPartial,
       village: village !== null || headVillage,
       ranges: [],
